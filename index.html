@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>SkillEdge</title>
+    <meta name="description" content="webdesing listings freelance webdevelopment">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+    <div class="auth-buttons">
+        <button id="sign-up" onclick="location.href='#sign-up-form'">Reģistrēties</button>
+        <!-- 🔐 New login popup trigger -->
+        <button id="sign-in" onclick="openPopup()">Pierakstīties</button>
+        <!-- 🌙 Toggle Dark Mode Button -->
+        <button id="theme-toggle">🌙 Naks režīms</button>
+    </div>
+
+    <nav id="navigation">
+        <ul>
+            <li><a href="#home">Sākums</a></li>
+            <li><a href="#listings">Sludinājumi</a></li>
+            <li><a href="#services">Pakalpojumi</a></li>
+            <li><a href="#offer">Izvieto savu sludinājumu</a></li>
+    
+            <li class="dropdown">
+                <a href="#">Vairāk ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="#latest">Jaunākie sludinājumi</a></li>
+                    <li><a href="#top">Top darba izpildītāji</a></li>
+                    <li><a href="#other">Cita veida sludinājumi</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+      
+
+    <header id="home">
+        <h1>SkillEdge</h1>
+        <p>Tava pieejamāka freelance darbu mājaslapa</p>
+        <button onclick="location.href='#listings'">Apskati sludinājumus</button>
+    </header>
+
+    <section id="about-us">
+        <h2>Par mums</h2>
+        <p>Mēs palīdzam jums atrast to ko meklējat</p>
+    </section>
+
+    <section id="listings">
+        <h2>Top sludinājumi</h2>
+        <div id="listing-container">
+            <button id="listing-item" onclick="location.href='#apply-now'">
+                <div>
+                    <h3>Web lapas dizainēšana</h3>
+                    <p>Meklejam web dizaineri ar radošu pieeju, lai uzlabotu kompānijas mājaslapu.</p>
+                    <p>Atalgojums par darbu: 500eur - 1000eur</p>
+                </div>
+            </button>
+        </div>
+    </section>
+      
+    <!-- ✅ Registration stays at bottom -->
+    <section id="sign-up-form">
+        <h2>Reģistrēties</h2>
+        <form>
+            <label for="username">Lietotājvārds:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="email">E-pasts:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Parole:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Reģistrēties</button>
+        </form>
+    </section>
+
+    <!-- 🔐 New Login Popup -->
+    <div class="overlay" id="login-overlay">
+        <div class="popup">
+            <button class="close-btn" onclick="closePopup()">✖</button>
+            <h2>Pierakstīties</h2>
+            <form id="login-form">
+                <label for="login-email">E-pasts:</label>
+                <input type="email" id="login-email" name="email" required>
+
+                <label for="login-password">Parole:</label>
+                <input type="password" id="login-password" name="password" required>
+
+                <button type="submit" class="signin">Ielogoties</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Nepieciešamā informācija: <a href="#contact-info">Kontaktinformācija</a> | <a href="#faq">FAQ</a></p>
+        <p>&copy; 2025 Freelancer.com. All rights reserved.</p>
+    </footer>
+
+    <!-- Dark/Light Mode Script -->
+    <script>
+        const toggleBtn = document.getElementById("theme-toggle");
+        const body = document.body;
+
+        // Load saved theme
+        if(localStorage.getItem("theme") === "dark") {
+            body.classList.add("dark-mode");
+            toggleBtn.textContent = "☀️ Dienas režīms";
+        }
+
+        toggleBtn.addEventListener("click", () => {
+            body.classList.toggle("dark-mode");
+
+            if(body.classList.contains("dark-mode")) {
+                toggleBtn.textContent = "☀️ Dienas režīms";
+                localStorage.setItem("theme", "dark");
+            } else {
+                toggleBtn.textContent = "🌙 Nakts režīms";
+                localStorage.setItem("theme", "light");
+            }
+        });
+
+        // ✅ Popup functions
+        function openPopup() {
+            document.getElementById("login-overlay").style.display = "flex";
+        }
+        function closePopup() {
+            document.getElementById("login-overlay").style.display = "none";
+        }
+
+        // Example login submission
+        document.getElementById("login-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("login-email").value;
+            const password = document.getElementById("login-password").value;
+
+            console.log("Login attempt:", email, password);
+            // TODO: send to backend -> fetch("/api/login", { method:"POST", body: JSON.stringify({ email, password }) })
+            closePopup();
+        });
+    </script>
+
+</body>
+</html>

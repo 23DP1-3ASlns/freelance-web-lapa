@@ -1,0 +1,718 @@
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Henny+Penny&family=Jolly+Lodger&family=Oswald:wght@200..700&family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Rock+Salt&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+    background-color: white;
+    transition: background-color 0.2s ease, color 0.5s ease;
+}
+/* === NAVIGATION BAR === */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    font-size: 16px;
+    padding: 8px 12px;
+    display: block;
+    transition: all 0.2s ease;
+}
+
+nav ul li a:hover {
+    border-radius: 5px;
+    background-color: black;
+    color: white;
+    font-size: 18px;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* === DROPDOWN MENU === */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    background-color: white;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    min-width: 220px;
+    z-index: 1000;
+    text-align: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-menu li a {
+    font-size: 15px;
+    color: black;
+    padding: 10px 15px;
+    text-align: left;
+    display: block;
+    text-align: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-menu li a:hover {
+    background-color: black;
+    color: white;
+    font-size: 16px;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown:hover > a {
+    background-color: black;
+    color: white;
+    font-size: 18px;
+}
+
+/* Mobile responsiveness for dropdown */
+@media (max-width: 768px) {
+    .dropdown-menu {
+        min-width: 100%; /* Full width on mobile */
+        left: 0; /* Align to the left */
+    }
+
+    .dropdown-menu li a {
+        font-size: 14px; /* Slightly smaller font size */
+        padding: 8px 10px; /* Adjust padding for mobile */
+    }
+}
+
+ul{
+    list-style-type: none;
+    padding: 2;
+    margin: 2;
+}
+
+.auth-buttons {
+    display: flex;
+    justify-content: right;
+    top: 10px; /* Adjust as needed */
+    left: 10px; /* Adjust as needed */
+}
+
+.auth-buttons button {
+    border-radius: 20px; /* Makes buttons round */
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Adds shadow */
+    padding: 10px 20px; /* Adjust padding for better appearance */
+    margin-right: 10px; /* Space between buttons */
+    border: none; /* Remove default border */
+    background-color: #cd0088; /* Button background color */
+    color: white; /* Button text color */
+    cursor: pointer; /* Change cursor on hover */
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+}
+
+.auth-buttons button:hover {
+    background-color: #680146; /* Darker shade on hover */
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+h1{
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    font-size: 36px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+h2{
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    text-align: center;
+    font-size: 28px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+h3{
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    text-align: center;
+    font-size: 24px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#about-us {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    text-align: center; /* Center text inside the section */
+    margin: 0 auto; /* Center the section itself */
+    padding: 20px; /* Add some padding for better appearance */
+}
+
+#home {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+    justify-content: center; /* Center content vertically */
+    height: 100vh; /* Full viewport height */
+    background-color: #f0f8ff; /* Light background color for hero section */
+    text-align: center; /* Center text inside the section */
+    margin-top: 10px;
+}
+
+#home h1 {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    font-size: 48px; /* Larger font size for the hero title */
+    margin-bottom: 10px; /* Space below the title */
+}
+
+#home p {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    font-size: 20px; /* Font size for the description */
+    margin-bottom: 20px; /* Space below the description */
+}
+
+#home button {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    padding: 15px 30px; /* Larger padding for the button */
+    font-size: 16px; /* Font size for the button */
+    size-adjust: 10px;
+}
+
+#home button:hover{
+    background-color: #ff0080; /* Darker shade on hover */
+    color: white;
+    cursor: pointer; /* Change cursor on hover */
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+    border-radius: 10px;
+    border: none;
+}
+
+#sign-up-form {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    align-items: center; /* Center elements horizontally */
+    padding: 20px; /* Add padding for better appearance */
+    background-color: #f9f9f9; /* Light background color for the form */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+#sign-up-form h2 {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    margin-bottom: 20px; /* Space below the heading */
+}
+
+#sign-up-form label {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    margin-bottom: 5px; /* Space below labels */
+    font-weight: bold; /* Make labels bold */
+}
+
+#sign-up-form input {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    width: 100%; /* Full width for input fields */
+    max-width: 300px; /* Limit maximum width */
+    padding: 10px; /* Padding inside input fields */
+    margin-bottom: 15px; /* Space below input fields */
+    border: 1px solid #ccc; /* Border for input fields */
+    border-radius: 5px; /* Rounded corners for input fields */
+}
+
+#sign-up-form button {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    padding: 10px 20px; /* Padding for the button */
+    background-color: #007BFF; /* Button background color */
+    color: white; /* Button text color */
+    border: none; /* Remove default border */
+    border-radius: 5px; /* Rounded corners for button */
+    cursor: pointer; /* Change cursor on hover */
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+}
+
+#sign-up-form button:hover {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    background-color: #0056b3; /* Darker shade on hover */
+}
+
+p{
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    text-align: center;
+    font-size: 18px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+footer {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    text-align: center; /* Center text in the footer */
+}
+
+footer p {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    margin: 5px 0; /* Space between paragraphs */
+}
+
+footer p:last-child {
+    color: gray; /* Make the copyright text gray */
+    font-size: 13px; /* Set font size to 13px */
+}
+
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none; /* hidden by default */
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Popup */
+  .popup {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    width: 375px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    box-sizing: border-box;
+  }
+
+  /* Close button */
+  .close-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .popup h2 {
+    margin: 0 0 15px;
+    text-align: center;
+  }
+
+  .popup input {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+
+  .popup button.signin {
+    width: 100%;
+    padding: 10px;
+    background: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .popup button.signin:hover {
+    background: #0056b3;
+  }
+
+  /* Dark Mode */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+    transition: 0.3s;
+}
+
+body.dark-mode a {
+    color: #e0e0e0;
+    transition: 0.3s;
+}
+
+body.dark-mode a:hover {
+    background-color: #e0e0e0;
+    color: #121212;
+    transition: 0.3s;
+}
+
+body.dark-mode #home {
+    background-color: #1e1e1e;
+    transition: 0.3s;
+}
+
+body.dark-mode #sign-up-form {
+    background-color: #1f1f1f;
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.05);
+    transition: 0.3s;
+}
+
+body.dark-mode .popup {
+    background: #1e1e1e;
+    color: #f5f5f5;
+    transition: 0.3s;
+}
+
+.theme-toggle{
+    background-color: white;
+    transition: 0.3s;
+
+}
+body.dark-mode .dropdown-menu {
+    background-color: #1e1e1e;
+    box-shadow: 0px 6px 15px rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .dropdown-menu li a {
+    color: #e0e0e0;
+}
+
+body.dark-mode .dropdown-menu li a:hover {
+    background-color: #e0e0e0;
+    color: #121212;
+}
+
+body.dark-mode .dropdown > a:hover,
+body.dark-mode .dropdown:hover > a {
+    background-color: #e0e0e0;
+    color: #121212;
+}
+
+#home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;  
+    justify-content: center;
+    height: 100vh; /* Full viewport height */
+    text-align: center;
+
+    /* 🔹 Background image */
+    background-image: url("/src/img/Untitled\ design-19.png"); 
+    background-size: cover;     /* Cover the entire area */
+    background-position: center; /* Keep image centered */
+    background-repeat: no-repeat;
+    position: relative;          /* Allow overlay if needed */
+    color: white;                /* Make text readable */
+}
+
+/* Optional: add a dark overlay so text is always readable */
+#home::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); /* Dark transparent overlay */
+    z-index: 0;
+}
+
+/* Keep text above the overlay */
+#home h1,
+#home p,
+#home button {
+    position: relative;
+    z-index: 1;
+}
+
+/* ------------------- */
+/* Mobile responsiveness */
+/* ------------------- */
+@media (max-width: 768px) {
+    /* Auth buttons (top right) */
+    .auth-buttons {
+        flex-direction: column;
+        align-items: flex-end;
+        margin: 10px;
+    }
+
+    .auth-buttons button {
+        margin: 5px 0;
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    /* Navigation */
+    nav ul {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    nav ul li {
+        width: 100%;
+    }
+
+    a {
+        display: block;
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    /* Hero Section */
+    #home {
+        height: auto; /* Let content define height */
+        padding: 60px 20px;
+        background-position: center;
+    }
+
+    #home h1 {
+        font-size: 32px;
+    }
+
+    #home p {
+        font-size: 16px;
+    }
+
+    #home button {
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+
+    /* About Us section */
+    #about-us {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    /* Form */
+    #sign-up-form {
+        width: 90%;
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    #sign-up-form input {
+        width: 100%;
+        max-width: 100%;
+        font-size: 14px;
+    }
+
+    #sign-up-form button {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    /* Popup */
+    .popup {
+        width: 90%;
+        max-width: 320px;
+        padding: 15px;
+    }
+
+    .popup input {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .popup button.signin {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    /* Footer */
+    footer p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Extra small phones */
+    #home h1 {
+        font-size: 26px;
+    }
+
+    #home p {
+        font-size: 14px;
+    }
+
+    #home button {
+        font-size: 12px;
+        padding: 8px 16px;
+    }
+}
+
+form{
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+
+label{
+    width: 200px;
+}
+
+/* Overlay background */
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;                /* hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  
+  /* Popup box */
+  .popup {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 320px;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    position: relative;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  /* Close button */
+  .close-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    border: none;
+    background: none;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  
+  /* Inputs */
+  .popup input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+  }
+  
+  /* Submit button */
+  .popup .signin {
+    width: 100%;
+    padding: 10px;
+    margin-top: 12px;
+    background: #0073e6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+  }
+  
+  .popup .signin:hover {
+    box-shadow: 0 4px 12px rgba(0, 115, 230, 0.4);
+  }
+  
+  /* Animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+#listing-container{
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+    padding: 15px;
+}
+
+#listing-item{
+    background-color: #ff0080;
+    border: none;
+    border-radius: 10px;
+    color: white;
+}
+
+#listing-item:hover{
+    border-radius: 5px;
+    background-color: #cd0088;
+    color: white;
+    font-size: 18px; /* Increase font size by 2px on hover */
+    margin: 20px;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: 0.2s;
+}
